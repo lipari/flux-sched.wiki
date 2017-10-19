@@ -18,12 +18,14 @@ The S4 replacement goals call for a multi-factor job priority algorithm in addit
 
 The multi-factor algorithm is a simple sum of six independent components, where each component is the product of a configurable weight and a normalized factor.
 
-`job priority = ( wait_time_weight * wait_time_factor ) +`
-               `( fair_share_weight * fair_share_factor ) +`
-               `( qos_weight * qos_factor ) +`
-               `( queue_weight * queue_factor ) +`
-               `( job_size_weight * job_size_factor ) +`
-               `( user_weight * user_factor )`
+```
+job priority = ( wait_time_weight * wait_time_factor ) +
+               ( fair_share_weight * fair_share_factor ) +
+               ( qos_weight * qos_factor ) +
+               ( queue_weight * queue_factor ) +
+               ( job_size_weight * job_size_factor ) +
+               ( user_weight * user_factor )
+```
 
 The priority of every job is periodically updated using the most recent time-related (wait time and fair-share) factors.  The factors themselves are float values normalized to range from 0.0 to 1.0.  This allows the associated weights to be compared at face value. The weight value can be set to zero if the contribution from the associated factor is not desired.
 Priority Factor Descriptions
