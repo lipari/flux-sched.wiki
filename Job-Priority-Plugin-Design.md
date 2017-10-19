@@ -24,12 +24,12 @@ The operation of the priority plugin is independent from the scheduling module. 
 The job priority plugin needs the following inputs.  The source of inputs other than the job record can come from reading the contents of a database or reading a file.  Adapters for pulling in these inputs will need to be written, whether it is reading a flat file, doing a query on a database, or running a command.
 
 1. From the job record:
-1a. The user who submitted the job
-1b. The time the job was submitted
-1c. The size of the job (nominally number of cores or nodes)
-1d. The priority value the user specified for the job
-1e. The charge account the user specified for the job
-1f. The Quality of Service (QoS) the user specified for the job
+* The user who submitted the job
+* The time the job was submitted
+* The size of the job (nominally number of cores or nodes)
+* The priority value the user specified for the job
+* The charge account the user specified for the job
+* The Quality of Service (QoS) the user specified for the job
 2. The assigned shares for each record in the charge account / user hierarchy.
 3. A record of computing resource usage charged to each account / user from that hierarchy.
 4. The factor assigned for each Quality of Service (QoS)
