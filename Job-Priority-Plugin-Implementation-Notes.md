@@ -22,7 +22,7 @@ The user/account hierarchy will be retrieved from the Slurm database and written
 ```
 sacctmgr -n -p show assoc cluster=$LCSCHEDCLUSTER format=account,share,parentn,user > associations
 ```
-The creating of the association file must be done manually or by a cron job.  At this point, the priority plugin requires it to be present.  The advantage of doing it this way is to always have a file to read even if the Slurm database is down of unreachable.  Future enhancements could have the plugin invoke that sacctmgr command directly are left as a future task.
+The creating of the association file must be done manually or by a cron job.  At this point, the priority plugin requires it to be present.  The advantage of doing it this way is to always have a file to read even if the Slurm database is down of unreachable.  Future enhancements include having the plugin invoke that `sacctmgr` command directly.
 
 There are a number of features that have not yet been implemented as of this writing.
 
