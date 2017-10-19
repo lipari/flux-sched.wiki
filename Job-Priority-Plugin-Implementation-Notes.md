@@ -2,11 +2,11 @@ After a discussion of the advantages and drawbacks to creating an independent Fl
 
 The job priority plugin prototype that was created delivers the functionality described in the design document.  The plugin offers an API of only three functions.
 
-**priority_setup(flux_t *h)** is called once after the plugin is loaded and before it is first used.  It initializes the plugin and reads in the charge account / user information.
+**priority_setup()** is called once after the plugin is loaded and before it is first used.  It initializes the plugin and reads in the charge account / user information.
 
-**prioritize_jobs(flux_t *h, zlist_t *jobs)** is called at the top of every scheduling loop.  It calculates and assigns a priority value to every pending job.
+**prioritize_jobs()** is called at the top of every scheduling loop.  It calculates and assigns a priority value to every pending job.
 
-**record_job_usage(flux_t *h, flux_lwj_t *job)** is called for every job that terminates.  The computing resource usage value (nominally cpu-seconds) is extracted from the job record and charged to the account the user's job ran under.
+**record_job_usage()** is called for every job that terminates.  The computing resource usage value (nominally cpu-seconds) is extracted from the job record and charged to the account the user's job ran under.
 
 The plugin implemented the plan that computes the job priority based on the weighted sum of a number of factors.  The implementation followed the design to allow for any number of factors to contribute to the priority value.  The 6 factors described in the design are implemented, but more could be added.  The basic structure of each component to the formula includes the component's name, weight, and a function that will return the component's factor.
 
