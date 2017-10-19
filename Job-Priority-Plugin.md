@@ -41,7 +41,8 @@ The **Queue** factor is assigned to each job queue which is mapped to a node par
 The **Job Size** factor confers a priority boost based on job size (nominally the number of nodes).  This has traditionally been employed to favor larger jobs on large parallel clusters.  Conversely, it can and has been used to favor smaller jobs on clusters devoted to high throughput computing.
 
 The **User** factor gives the users the ability to order their jobs in the queue where they would otherwise be assigned the same priority.  It is a seldom used feature, but handy nonetheless when a user wants to re-order a bunch of jobs days after they were submitted.  The user can assign a user factor that can only lower a job's priority, not raise it.
-Job Priority Plugin Design
+
+## Job Priority Plugin Design
 
 The job priority plugin will be optional - when not loaded, the priority assigned when the job was created will remain fixed.  When loaded, the job priority plugin will assign a priority value to every submitted job.  The plugin will periodically update the priority of every job in the queue waiting to run.  The job priority plugin requires some or all of the following inputs:
 
