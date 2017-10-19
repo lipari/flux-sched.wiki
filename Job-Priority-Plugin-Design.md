@@ -41,14 +41,14 @@ The primary output of the job priority plugin is the job priority calculated for
 
 To provide transparency to the user and demonstrate how the job priority was calculated for every job, each component from the priority formula needs to be provided to a client tool the user can run on demand.  This tool would provide output very similar to Slurm's sprio command:
 ```
-          JOBID     USER   PRIORITY        AGE  FAIRSHARE    JOBSIZE  PARTITION        QOS        USER
+  JOBID     USER   PRIORITY        AGE  FAIRSHARE    JOBSIZE  PARTITION        QOS        USER
 
-        6253241 billybob    1294572       7027     271920      15625          0    1000000           0                     
-        6266688 billybob    1277696        568     271920       5208          0    1000000           0                     
-        6266856   marsha    1485389        508     469256      15625          0    1000000           0                     
-        6266918   arnold    1276426        475     272697       3255          0    1000000           0                     
-        6267641    tammy    1297931        226     294451       3255          0    1000000           0                     
-        6267677      sue    1553224        205     532186      20833          0    1000000           0                     
+6253241 billybob    1294572       7027     271920      15625          0    1000000           0                     
+6266688 billybob    1277696        568     271920       5208          0    1000000           0                     
+6266856   marsha    1485389        508     469256      15625          0    1000000           0                     
+6266918   arnold    1276426        475     272697       3255          0    1000000           0                     
+6267641    tammy    1297931        226     294451       3255          0    1000000           0                     
+6267677      sue    1553224        205     532186      20833          0    1000000           0                     
 ```
 ## Making It Generic
 
