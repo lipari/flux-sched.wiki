@@ -6,7 +6,7 @@ The job priority plugin prototype that was created delivers the functionality de
 
 **prioritize_jobs()** is called at the top of every scheduling loop.  It calculates and assigns a priority value to every pending job.
 
-**record_job_usage()** is called for every job that terminates.  The computing resource usage value (nominally cpu-seconds) is extracted from the job record and charged to the account the user's job ran under.
+**record_job_usage()** is called for every job that terminates.  The computing resource usage value (nominally cpu-seconds) is extracted from the job record and charged to the account under which the user's job ran.
 
 The plugin implemented the plan that computes the job priority based on the weighted sum of a number of factors.  The implementation followed the design to allow for any number of factors to contribute to the priority value.  The 6 factors described in the design are implemented, but more could be added.  The basic structure of each component to the formula includes the component's name, weight, and a function that will return the component's factor.
 
@@ -18,7 +18,7 @@ The function that calculates the fair-share factor is the most complicated.  It 
 
 Following the plans of prior discussions, we have agreed to leverage Slurm's database to house the user/charge-account "associations".  This will be a read-only operation; no job data will be written by Flux to the Slurm database.
 
-The user/account hierarchy will be retrieved from the Slurm database and written to a file using a very specific format:  "account", "shares", "parent account", and "user name" - one per line with '|' as a separator.  This is done by invoking the following command:
+The user/account hierarchy will be retrieved from the Slurm database and written to a file using a very specific format:  "account", "shares", "parent account", and "user name" - one record per line with '|' as a field separator.  This is done by invoking the following command:
 ```
 sacctmgr -n -p show assoc cluster=$LCSCHEDCLUSTER format=account,share,parentn,user > associations
 ```
