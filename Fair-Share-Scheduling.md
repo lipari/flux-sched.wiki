@@ -12,5 +12,5 @@ The fair-share factor needed to represent the difference between the number of s
 
 But how should a fair-share factor be calculated for the user who has never run a job charged to an account while another user has charged many cpu-hours to the same account?  If the user who has never run a job is assigned a fair-share factor of 1.0, this will be unfair to users drawing from a sibling accounts.  From the perspective of users' sibling accounts, all jobs charging an over-serviced account should have a lower fair-share priority than under-serviced accounts.  And so, the user who has yet to run a job should suffer, do some degree, for the usage charged by their fellow users who have charged many runs to that account.
 
-To address this, algorithms were devised to "thread the needle" and come up with fair-share factors that took into account all of the cpu cycles charged to an account and make adjustments for the different users drawing from that account, whether they under or over-serviced.
+To address this, algorithms were devised to "thread the needle" and come up with fair-share factors that took into account all of the cpu cycles charged to an account and make adjustments for the different users drawing from that account, whether they were under or over-serviced.
  
