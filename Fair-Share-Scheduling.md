@@ -4,7 +4,7 @@ A better method was devised and was called _fair-share_ scheduling.  This method
 
 Slightly later, an enhancement was added that established a hierarchy of charge accounts.  Shares of cluster's resources could be assigned to higher order charge accounts.  Each of these accounts could have child charge accounts, and grandchildren accounts, and shares of the parent could be assigned independently to each child.  I depicted this in a diagram which appears [here](https://slurm.schedmd.com/allocation_pies.gif)
 
-While this re-ordering of a flat set of charge accounts into a hierarchy simplified the assignment and management of shares of a cluster to divisions, projects, and ultimately users, it complicated the creation of the fair-share factor that represented the level of service.
+While this re-ordering of a flat set of users into a hierarchy of charge accounts simplified the assignment and management of shares of a cluster to divisions, projects, and ultimately users, it complicated the creation of the fair-share factor that represented the level of service.
 
 The fair-share factor needed to represent the difference between the number of shares assigned to a user charging a given account and the actual resources charged to that account jobs the user ran.  As stated in the Job Priority Plugin Implementation Notes...
 
