@@ -6,7 +6,7 @@ Slightly later, an enhancement was added that established a hierarchy of charge 
 
 While this re-ordering of a flat set of charge accounts into a hierarchy simplified the assignment and management of shares of a cluster to divisions, projects, and ultimately users, it complicated the creation of the fair-share factor that represented the level of service.
 
-The fair-share factor needed to represent the difference between the number of shares assigned to a user charging a given account and the actual resources charged to that account by running jobs.  As stated in the Job Priority Plugin Implementation Notes...
+The fair-share factor needed to represent the difference between the number of shares assigned to a user charging a given account and the actual resources charged to that account jobs the user ran.  As stated in the Job Priority Plugin Implementation Notes...
 
 "[The fair share factor] a factor between 0.0 and 1.0 that represents how much computing resources have been used by past user jobs that have charged the account associated with the job. This "fair-share" factor takes into consideration the number of shares of computing resources the user has purchased or been promised. A value of 0.5 represents an account that has accrued usage commensurate with the assigned shares. The 1.0 value represents an account that has yet to be charged any usage (no jobs have run charging that account), while values between 0.0 and 0.5 represent over-serviced accounts."
 
